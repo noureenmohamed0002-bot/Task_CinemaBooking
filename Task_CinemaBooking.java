@@ -44,43 +44,7 @@ D    .  X  .  .  .  .
 E    #  #  .  .  .  .
 */
 
-class Task_CinemaBooking {
-
-    // A seat in the cinema hall, for example B5 = row B, seat number 5.
-    // static so that main() can create Seat objects directly.
-    static class Seat {
-        final char row; // 'A' to 'E'
-        final int number; // 1 to 6
-
-        Seat(char row, int number) {
-            this.row = row;
-            this.number = number;
-        }
-
-        @Override
-        public String toString() {
-            return "" + row + number;
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o)
-                return true;
-
-            if (!(o instanceof Seat))
-                return false;
-
-            Seat seat = (Seat) o;
-
-            return row == seat.row && number == seat.number;
-        }
-
-    @Override
-        public int hashCode() {
-            return Objects.hash(row, number);
-        }
-    }
-
+    record Seat(char row, int number) {}
     public static void main(String[] args) {
 
         // Key = Seat, Value = name of the customer who booked it
@@ -147,7 +111,7 @@ class Task_CinemaBooking {
             System.out.println();
         }
     }
-}
+
 
 /*
  * QUESTIONS - write your answers here
